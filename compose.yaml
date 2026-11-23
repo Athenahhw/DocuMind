@@ -1,0 +1,65 @@
+
+services:
+
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: documind
+      POSTGRES_USER: documind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U documind -d documind
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+
+    restart: unless-stopped
+
+    environment:
+      DATABASE_URL: postgresql+psycopg://documind:${POSTGRES_PASSWORD}@db:5432/documind
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    volumes:
+      - uploads_data:/app/uploads
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+
+    restart: unless-stopped
+
+    environment:
+      DOCUMIND_API_URL: http://backend:8000
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  uploads_data:

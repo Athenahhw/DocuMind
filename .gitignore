@@ -24,4 +24,3 @@ uploads/
 # Logs
 *.log
 .dockerignore
-compose.yaml
