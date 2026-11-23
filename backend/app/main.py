@@ -15,7 +15,6 @@ from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from .rag import answer_question
 from .database import get_db
 from .models import Document, DocumentChunk
 from .schemas import (
@@ -447,10 +446,3 @@ def ask_document(
             status_code=502,
             detail="AI answer generation failed. Check server logs.",
         )
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "ok",
-        "service": "DocuMind API"
-    }
