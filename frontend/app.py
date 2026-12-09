@@ -45,6 +45,10 @@ st.markdown("""
     --muted: #788397;
     --border: #E9EDF3;
     --accent: #4F46E5;
+    --card: #05070B;
+    --card-raised: #111827;
+    --card-border: #FFFFFF;
+    --card-text: #FFFFFF;
 }
 
 html, body, [class*="css"] {
@@ -96,20 +100,29 @@ p {
 }
 
 [data-testid="stVerticalBlockBorderWrapper"] > div {
-    border: 1px solid #E9EDF3 !important;
+    border: 1px solid var(--card-border) !important;
     border-radius: 14px !important;
-    background: #FFFFFF;
+    background: var(--card) !important;
+    color: var(--card-text) !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] > div * {
+    color: var(--card-text) !important;
 }
 
 [data-testid="stMetric"] {
     padding: 20px 22px;
-    border: 1px solid #E9EDF3;
+    border: 1px solid var(--card-border);
     border-radius: 14px;
-    background: #FFFFFF;
+    background: var(--card);
+    color: var(--card-text);
+}
+
+[data-testid="stMetric"] * {
+    color: var(--card-text) !important;
 }
 
 [data-testid="stMetricLabel"] {
-    color: #788397;
     font-size: .82rem;
 }
 
@@ -117,26 +130,37 @@ p {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 800;
     font-size: 2rem;
-    color: #171D2B;
 }
 
 .stButton > button {
+    background: var(--card-raised);
+    color: var(--card-text) !important;
     border-radius: 9px;
     font-weight: 600;
-    border-color: #E5EAF1;
+    border-color: var(--card-border);
     transition: .15s;
+}
+
+.stButton > button * {
+    color: var(--card-text) !important;
+}
+
+.stButton > button:hover {
+    background: #000000;
+    border-color: var(--card-text);
+    color: var(--card-text) !important;
 }
 
 .stButton > button[kind="primary"] {
     background: #4F46E5;
     border-color: #4F46E5;
-    color: white;
+    color: var(--card-text) !important;
 }
 
 .stButton > button[kind="primary"]:hover {
-    background: #4338CA;
+    background: #312E81;
     border-color: #4338CA;
-    color: white;
+    color: var(--card-text) !important;
 }
 
 [data-testid="stSidebar"] .stButton > button {
@@ -150,35 +174,108 @@ p {
     box-shadow: none;
 }
 
+[data-testid="stSidebar"] .stButton > button * {
+    color: #586478 !important;
+}
+
 [data-testid="stSidebar"] .stButton > button:hover {
     background: #EEF0F8;
     color: #252A44;
 }
 
+[data-testid="stSidebar"] .stButton > button:hover * {
+    color: #252A44 !important;
+}
+
 [data-testid="stSidebar"] .stButton > button[kind="primary"] {
-    background: #EBEBFF;
-    color: #4338CA;
+    background: #3730A3;
+    color: var(--card-text) !important;
     border: none;
 }
 
+[data-testid="stSidebar"] .stButton > button[kind="primary"] * {
+    color: var(--card-text) !important;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {
+    background: #312E81;
+    color: var(--card-text) !important;
+}
+
 [data-testid="stFileUploaderDropzone"] {
-    background: #FAFBFF;
-    border: 1.5px dashed #B8C3D8;
+    background: var(--card-raised);
+    border: 1.5px dashed #64748B;
     border-radius: 12px;
     padding: 30px;
+    color: var(--card-text);
+}
+
+[data-testid="stFileUploaderDropzone"] * {
+    color: var(--card-text) !important;
 }
 
 [data-testid="stChatMessage"] {
-    background: #FFFFFF;
-    border: 1px solid #E9EDF3;
+    background: var(--card);
+    border: 1px solid var(--card-border);
     border-radius: 14px;
     margin-bottom: 12px;
+    color: var(--card-text);
+}
+
+[data-testid="stChatMessage"] * {
+    color: var(--card-text) !important;
 }
 
 [data-testid="stExpander"] {
-    border: 1px solid #E9EDF3;
+    border: 1px solid var(--card-border);
     border-radius: 10px;
-    background: #FFFFFF;
+    background: var(--card);
+    color: var(--card-text);
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary *,
+[data-testid="stExpander"] [data-testid="stMarkdownContainer"] * {
+    color: var(--card-text) !important;
+}
+
+[data-testid="stAlert"] {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    color: var(--card-text) !important;
+}
+
+[data-testid="stAlert"] * {
+    color: var(--card-text) !important;
+}
+
+/* 深色卡片搭配白字，讓輸入、選單等互動元件在各頁面保持一致。 */
+[data-baseweb="input"] > div,
+[data-baseweb="select"] > div,
+[data-baseweb="textarea"],
+[data-baseweb="popover"] > div,
+[role="listbox"],
+[role="option"] {
+    background: var(--card-raised);
+    border-color: var(--card-border);
+    color: var(--card-text);
+}
+
+[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea,
+[data-baseweb="select"] input,
+[data-baseweb="select"] [role="option"],
+[data-baseweb="select"] [role="combobox"],
+[data-baseweb="popover"] *,
+[data-testid="stChatInput"] textarea {
+    color: var(--card-text) !important;
+}
+
+[data-baseweb="input"] input::placeholder,
+[data-baseweb="textarea"] textarea::placeholder,
+[data-testid="stChatInput"] textarea::placeholder {
+    color: var(--card-text) !important;
+    opacity: 1;
 }
 
 .dm-brand {
@@ -248,12 +345,12 @@ p {
 
 .dm-file-title {
     font-weight: 700;
-    color: #252D3E;
+    color: var(--card-text) !important;
     overflow-wrap: anywhere;
 }
 
 .dm-file-meta {
-    color: #94A0B1;
+    color: var(--card-text) !important;
     font-size: .77rem;
     margin-top: 5px;
 }
@@ -264,44 +361,49 @@ p {
     border-radius: 7px;
     font-size: .72rem;
     font-weight: 700;
-    background: #F1F3F7;
-    color: #687386;
+    background: #111827;
+    border: 1px solid var(--card-text);
+    color: var(--card-text);
 }
 
 .dm-pill.ready {
-    background: #E9F7EF;
-    color: #228553;
+    background: #166534;
+    color: var(--card-text);
 }
 
 .dm-pill.pending {
-    background: #FFF5E4;
-    color: #A87318;
+    background: #854D0E;
+    color: var(--card-text);
 }
 
 .dm-hero {
-    background: #F6F7FF;
-    border: 1px solid #ECEEFF;
+    background: var(--card);
+    border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 28px 30px;
     margin: 14px 0 26px;
+}
+
+.dm-hero .dm-eyebrow {
+    color: var(--card-text);
 }
 
 .dm-hero-title {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 1.2rem;
     font-weight: 800;
-    color: #252B49;
+    color: var(--card-text);
     margin-bottom: 8px;
 }
 
 .dm-hero-sub {
-    color: #7A83A0;
+    color: var(--card-text);
     font-size: .87rem;
     line-height: 1.7;
 }
 
 .dm-result-number {
-    color: #A1AABB;
+    color: var(--card-text);
     font-size: .78rem;
     font-weight: 800;
 }
