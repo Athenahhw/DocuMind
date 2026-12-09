@@ -1060,7 +1060,7 @@ elif page == "Ask AI":
 
             with st.chat_message(
                 "assistant",
-                avatar="✦",
+                avatar="✨",
             ):
                 st.markdown(chat["answer"])
 
@@ -1083,7 +1083,7 @@ elif page == "Ask AI":
 
             with st.chat_message(
                 "assistant",
-                avatar="✦",
+                avatar="✨",
             ):
                 with st.spinner(
                     "Thinking with your documents..."
